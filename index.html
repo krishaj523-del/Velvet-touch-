@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Velvet Touch</title>
+<meta name="claude:search" content="Website for a beauty salon with sections for home, about, services, gallery, contact and a WhatsApp appointment button. Elegant plum and blush look. Similar to a hair and beauty parlour landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff9fa;--surface:#f6e3ea;--ink:#2e1530;--muted:#6d5470;--accent:#8e4a7a;--brass:#c79a4b;--on-accent:#fff;--hero1:#2e1530;--hero2:#6b2f5c;--nav:#fbd3e1;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0c1c;--surface:#2b1630;--ink:#f6e3ea;--muted:#c9aebf;--accent:#d58bbd;--on-accent:#1a0c1c;--nav:#4a2349}}
+:root[data-theme="dark"]{--bg:#1a0c1c;--surface:#2b1630;--ink:#f6e3ea;--muted:#c9aebf;--accent:#d58bbd;--on-accent:#1a0c1c;--nav:#4a2349}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Jost,system-ui,sans-serif;line-height:1.65;font-size:1.05rem}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--nav);border-bottom:1px solid var(--nav);display:flex;justify-content:space-between;align-items:center;padding:.8rem 1.25rem;flex-wrap:wrap;gap:.5rem}
+.logo{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;font-weight:700;text-decoration:none}
+nav{display:flex;gap:1.1rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem}
+nav a:hover{color:var(--accent)}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:.85rem 1.6rem;border-radius:999px;text-decoration:none;font-weight:500}
+.btn:hover{filter:brightness(1.1)}
+section{padding:4.5rem 1.25rem;max-width:1000px;margin:0 auto}
+.hero{max-width:none;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:7rem 1.25rem 6rem;text-align:center}
+.hero h1{font-size:clamp(2.8rem,9vw,5.5rem);font-weight:600;letter-spacing:.01em}
+.hero p{max-width:34rem;margin:1.2rem auto 2rem;color:#f0d9e6;font-size:1.15rem}
+.hero .btn{background:var(--brass);color:#2e1530}
+.hero small{display:block;margin-top:1.2rem;color:#e7c8da}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:1rem}
+.about{display:grid;gap:2rem;grid-template-columns:1fr}
+.about p{color:var(--muted);max-width:60ch}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.svc{background:var(--surface);padding:1.5rem;border-radius:18px}
+.svc h3{font-size:1.5rem;margin-bottom:.3rem}
+.svc p{margin:0 0 .8rem;color:var(--muted);font-size:.97rem}
+.svc b{color:var(--accent);font-weight:500}
+.gallery{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+.gallery figure{margin:0;position:relative;overflow:hidden;border-radius:16px;aspect-ratio:4/5;background:var(--surface)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.gallery figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.5rem .8rem .7rem;color:#fff;font-family:"Cormorant Garamond",Georgia,serif;font-size:1.2rem;background:linear-gradient(transparent,rgba(46,21,48,.75))}
+@media (min-width:760px){.gallery{grid-template-columns:repeat(4,1fr)}}
+.note{color:var(--muted);font-size:.9rem;margin-top:1rem}
+.contact{background:var(--surface);max-width:none}
+.contact .in{max-width:1000px;margin:0 auto}
+.contact dl{display:grid;grid-template-columns:auto 1fr;gap:.6rem 1.5rem;margin:1.2rem 0 2rem}
+.contact dt{color:var(--accent);font-weight:500}
+.contact dd{margin:0}
+.book{text-align:center}
+.book p{color:var(--muted);max-width:40ch;margin:0 auto 1.5rem}
+footer{text-align:center;padding:1.5rem;color:var(--muted);font-size:.9rem}
+.float{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));background:#1fa855;color:#fff;padding:.8rem 1.2rem;border-radius:999px;text-decoration:none;font-weight:500;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+@media (min-width:760px){.about{grid-template-columns:1fr 1fr;align-items:center}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">Velvet Touch</a>
+  <nav aria-label="Main">
+    <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a><a href="#book">Book Appointment</a>
+  </nav>
+</header>
+
+<main>
+<section id="home" class="hero">
+  <h1>Feel as good as you look</h1>
+  <p>Haircuts, facials and nail care by friendly, trained stylists in a calm, relaxing space.</p>
+  <a class="btn" href="https://wa.me/918850729961?text=Hi%20Velvet%20Touch%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+  <small>Open every day, 10 am to 8 pm</small>
+</section>
+
+<section id="about" class="about">
+  <div>
+    <h2>About the salon</h2>
+    <p>Velvet Touch is a neighbourhood salon built around one idea: you should leave feeling relaxed and confident. We use quality products, clean tools for every client, and take time to understand what you want before we begin.</p>
+    <p>Whether it’s a quick trim or a full pamper session, our team will guide you honestly on what suits you best.</p>
+  </div>
+  <div class="grid">
+    <div class="svc"><h3>8+ years</h3><p>Of styling and skincare experience.</p></div>
+    <div class="svc"><h3>Hygiene first</h3><p>Sanitised tools and fresh towels, always.</p></div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>Our services</h2>
+  <div class="grid">
+    <div class="svc"><h3>Haircut and styling</h3><p>Cuts, blow-dry and styling for women, men and kids.</p><b>From ₹300</b></div>
+    <div class="svc"><h3>Facial</h3><p>Deep cleansing and glow facials for every skin type.</p><b>From ₹800</b></div>
+    <div class="svc"><h3>Manicure and pedicure</h3><p>Nail shaping, care and polish, with a relaxing hand and foot massage.</p><b>From ₹500</b></div>
+    <div class="svc"><h3>Hair colour</h3><p>Global colour, highlights and root touch-ups.</p><b>From ₹1,500</b></div>
+    <div class="svc"><h3>Waxing and threading</h3><p>Gentle, quick hair removal.</p><b>From ₹50</b></div>
+    <div class="svc"><h3>Bridal and party makeup</h3><p>Makeup and hairstyling for your special day.</p><b>On request</b></div>
+  </div>
+  <p class="note">Prices are samples. Edit them to match your salon.</p>
+</section>
+
+<section id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery">
+    <figure><img src="images/hair-layered.jpg" alt="Layered haircut at Velvet Touch" loading="lazy"><figcaption>Layered haircut</figcaption></figure>
+    <figure><img src="images/hair-colour.jpg" alt="Hair colour at Velvet Touch" loading="lazy"><figcaption>Hair colour</figcaption></figure>
+    <figure><img src="images/facial-glow.jpg" alt="Glow facial at Velvet Touch" loading="lazy"><figcaption>Glow facial</figcaption></figure>
+    <figure><img src="images/facial-gold.jpg" alt="Gold facial at Velvet Touch" loading="lazy"><figcaption>Gold facial</figcaption></figure>
+    <figure><img src="images/nail-art.jpg" alt="Nail art at Velvet Touch" loading="lazy"><figcaption>Nail art</figcaption></figure>
+    <figure><img src="images/nail-bridal.jpg" alt="Bridal nails at Velvet Touch" loading="lazy"><figcaption>Bridal nails</figcaption></figure>
+    <figure><img src="images/makeup-bridal.jpg" alt="Bridal makeup at Velvet Touch" loading="lazy"><figcaption>Bridal makeup</figcaption></figure>
+    <figure><img src="images/makeup-party.jpg" alt="Party makeup at Velvet Touch" loading="lazy"><figcaption>Party makeup</figcaption></figure>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="in">
+    <h2>Contact us</h2>
+    <dl>
+      <dt>Address</dt><dd>Shop 12, Ground Floor, Rose Plaza, Station Road, Near Main Market, Mumbai - 400001</dd>
+      <dt>Phone</dt><dd><a href="tel:+918850729961">+91 88507 29961</a></dd>
+      <dt>Hours</dt><dd>Every day, 10 am to 8 pm</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="book" class="book">
+  <h2>Book an appointment</h2>
+  <p>Tell us the service and your preferred time. We’ll confirm on WhatsApp.</p>
+  <a class="btn" href="https://wa.me/918850729961?text=Hi%20Velvet%20Touch%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Chat on WhatsApp</a>
+</section>
+</main>
+
+<footer>© 2026 Velvet Touch</footer>
+<a class="float" href="https://wa.me/918850729961?text=Hi%20Velvet%20Touch%2C%20I%27d%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener" aria-label="Book on WhatsApp">WhatsApp</a>
+</body>
+</html>
